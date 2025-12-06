@@ -90,7 +90,7 @@ export const EchoGroup: React.FC<Props> = ({ echoes, selectedSetId, onChangeSet,
 
       {/* Set Selector */}
       <div className="mb-6 bg-slate-900 p-4 rounded border border-slate-700">
-        <label className="block text-sm text-slate-400 mb-2">选择声骸套装 (Echo Set)</label>
+        <label className="block text-sm text-slate-400 mb-2">选择声骸套装</label>
         <select
           value={selectedSetId}
           onChange={(e) => onChangeSet(e.target.value)}
@@ -104,18 +104,9 @@ export const EchoGroup: React.FC<Props> = ({ echoes, selectedSetId, onChangeSet,
         </select>
 
         {currentSet && (
-          <div className="flex items-start gap-4">
-            <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-purple-500 shrink-0 bg-slate-800">
-              {currentSet.iconUrl ? (
-                <Image src={currentSet.iconUrl} alt={currentSet.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-slate-700 text-xs text-slate-500">Img</div>
-              )}
-            </div>
-            <div className="text-xs text-slate-400">
-              <p className="mb-1"><span className="text-purple-300 font-bold">2件套:</span> {currentSet.twoPieceEffect}</p>
-              <p><span className="text-purple-300 font-bold">5件套:</span> {currentSet.fivePieceEffect}</p>
-            </div>
+          <div className="mt-2 text-xs text-slate-400 bg-slate-950 p-3 rounded">
+            <p className="mb-1"><span className="text-purple-300 font-bold">2件套:</span> {currentSet.twoPieceEffect}</p>
+            <p><span className="text-purple-300 font-bold">5件套:</span> {currentSet.fivePieceEffect}</p>
           </div>
         )}
       </div>

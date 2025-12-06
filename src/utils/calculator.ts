@@ -197,25 +197,25 @@ export const calculateStats = (config: UserConfiguration): CalculatedStats => {
   // --- 5. Add Weapon Substats ---
   const processStat = (type: string, value: number) => {
     switch (type) {
-      case 'ATK%': atkPercent += value / 100; break;
+      case 'ATK%': case '攻击': case '攻击力': case '攻击力%': atkPercent += value / 100; break;
       case 'ATK': flatAtk += value; break;
-      case 'HP%': hpPercent += value / 100; break;
+      case 'HP%': case '生命': case '生命值': case '生命%': hpPercent += value / 100; break;
       case 'HP': flatHp += value; break;
-      case 'DEF%': defPercent += value / 100; break;
+      case 'DEF%': case '防御': case '防御力': case '防御%': defPercent += value / 100; break;
       case 'DEF': flatDef += value; break;
       case 'CRIT Rate': case '暴击率': critRate += value / 100; break;
-      case 'CRIT DMG': case '暴击伤害': critDmg += value / 100; break;
-      case 'Energy Regen': case '共鸣效率': energyRegen += value / 100; break;
-      case 'Healing Bonus': healingBonus += value / 100; break; // New Stat Type support if needed
+      case 'CRIT DMG': case '暴击伤害': case '爆伤': critDmg += value / 100; break;
+      case 'Energy Regen': case '共鸣效率': case '充能': energyRegen += value / 100; break;
+      case 'Healing Bonus': case '治疗效果加成': healingBonus += value / 100; break; // New Stat Type support if needed
 
       // Elemental Bonuses
-      case 'Aero DMG Bonus': if (character.element === 'Aero') elementalBonus += value / 100; break;
-      case 'Electro DMG Bonus': if (character.element === 'Electro') elementalBonus += value / 100; break;
-      case 'Spectro DMG Bonus': if (character.element === 'Spectro') elementalBonus += value / 100; break;
-      case 'Fusion DMG Bonus': if (character.element === 'Fusion') elementalBonus += value / 100; break;
-      case 'Glacio DMG Bonus': if (character.element === 'Glacio') elementalBonus += value / 100; break;
-      case 'Havoc DMG Bonus': if (character.element === 'Havoc') elementalBonus += value / 100; break;
-      case 'Physical DMG Bonus': if (character.element === 'Physical') elementalBonus += value / 100; break;
+      case 'Aero DMG Bonus': case '气动伤害加成': if (character.element === 'Aero') elementalBonus += value / 100; break;
+      case 'Electro DMG Bonus': case '导电伤害加成': if (character.element === 'Electro') elementalBonus += value / 100; break;
+      case 'Spectro DMG Bonus': case '衍射伤害加成': if (character.element === 'Spectro') elementalBonus += value / 100; break;
+      case 'Fusion DMG Bonus': case '热熔伤害加成': if (character.element === 'Fusion') elementalBonus += value / 100; break;
+      case 'Glacio DMG Bonus': case '冷凝伤害加成': case '凌冽决断之心': if (character.element === 'Glacio') elementalBonus += value / 100; break;
+      case 'Havoc DMG Bonus': case '湮灭伤害加成': if (character.element === 'Havoc') elementalBonus += value / 100; break;
+      case 'Physical DMG Bonus': case '物理伤害加成': if (character.element === 'Physical') elementalBonus += value / 100; break;
 
       // Other Bonuses (simplified bucket)
       case 'Basic Attack DMG Bonus':

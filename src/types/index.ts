@@ -54,10 +54,7 @@ export interface EchoPreset {
   description: string;
 }
 
-export type StatType =
-  | 'ATK' | 'ATK%' | 'HP' | 'HP%' | 'DEF' | 'DEF%'
-  | 'CRIT Rate' | 'CRIT DMG'
-  | 'Energy Regen'
+export type StatType = 'HP' | 'HP%' | 'ATK' | 'ATK%' | 'DEF' | 'DEF%' | 'CRIT Rate' | 'CRIT DMG' | 'Energy Regen' | 'Healing Bonus' | 'Elemental DMG'
   | 'Aero DMG Bonus' | 'Glacio DMG Bonus' | 'Electro DMG Bonus' | 'Fusion DMG Bonus' | 'Havoc DMG Bonus' | 'Spectro DMG Bonus' | 'Physical DMG Bonus'
   | 'Basic Attack DMG Bonus' | 'Heavy Attack DMG Bonus' | 'Resonance Skill DMG Bonus' | 'Resonance Liberation DMG Bonus';
 
